@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: traffic-event-generator
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+server:
+  port: 8082
+
+app:
+  kafka:
+    traffic-events-topic: traffic-events
+
+traffic:
+  generator:
+    enabled: true
+    fixed-delay-ms: 5000
+    min-lat: 55.55
+    max-lat: 55.95
+    min-lon: 37.35
+    max-lon: 37.85
+    min-radius-meters: 100
+    max-radius-meters: 1000
+
+logging:
+  level:
+    root: INFO
